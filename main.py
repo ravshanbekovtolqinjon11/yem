@@ -2,6 +2,7 @@ import asyncio
 from datetime import date
 import os
 
+from dotenv import load_dotenv
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command
 from aiogram.types import (
@@ -13,8 +14,8 @@ from aiogram.types import (
     Message,
     ReplyKeyboardMarkup,
 )
-
-TOKEN="9155134210:AAEh_dZe16M24K6JdzHAZRNmbaFUby20rVk"
+load_dotenv()
+TOKEN=os.getenv("BOT_TOKEN")
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
